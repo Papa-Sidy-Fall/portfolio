@@ -40,11 +40,11 @@
 .chat-panel {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
-  width: min(420px, calc(100vw - 40px));
-  height: min(600px, calc(100dvh - 106px - var(--header-height)));
+  width: min(434px, calc(100vw - 40px));
+  height: min(616px, calc(100dvh - 106px - var(--header-height)));
   border: 1px solid #50644c;
   border-radius: 20px;
-  background: #111917;
+  background: radial-gradient(ellipse at top right, #19251d 0%, #111917 64%);
   box-shadow: 0 24px 70px #040a07bd;
 }
 
@@ -59,7 +59,7 @@
   padding: 13px 14px;
   border-bottom: 1px solid #344438;
   border-radius: 19px 19px 0 0;
-  background: radial-gradient(ellipse at top left, #304531, transparent 76%), #1a271f;
+  background: radial-gradient(ellipse at top left, #3b5038, transparent 74%), #1a271f;
 }
 
 .chat-avatar {
@@ -166,10 +166,36 @@
   font-weight: 700;
 }
 
+.chat-answer-greeting {
+  margin-bottom: 6px;
+}
+
+.chat-typing {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: #c9d6c7;
+  font-size: 12px;
+}
+
+.chat-typing-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.chat-typing-dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
 .chat-intro {
   display: flex;
   flex: none;
   gap: 9px;
+  background: linear-gradient(140deg, #273829, #1a231f 76%);
 }
 
 .chat-intro svg {
@@ -247,9 +273,14 @@
   line-height: 1.3;
 }
 
-.chat-prompts button:hover {
+.chat-prompts button:hover:not(:disabled) {
   border-color: #9aba82;
   background: #2b3c2d;
+}
+
+.chat-prompts button:disabled {
+  color: #a6b1a5;
+  background: #19231d;
 }
 
 .chat-form {
@@ -310,10 +341,36 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+@keyframes show-reply {
+  from { opacity: 0.45; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes chat-dot {
+  0%, 55%, 100% { transform: translateY(0); opacity: 0.6; }
+  25% { transform: translateY(-3px); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .chat-panel {
     transform-origin: right bottom;
     animation: show-chat 210ms ease-out both;
+  }
+
+  .chat-answer {
+    animation: show-reply 180ms ease-out both;
+  }
+
+  .chat-typing-dots span {
+    animation: chat-dot 900ms ease-in-out infinite;
+  }
+
+  .chat-typing-dots span:nth-child(2) {
+    animation-delay: 120ms;
+  }
+
+  .chat-typing-dots span:nth-child(3) {
+    animation-delay: 240ms;
   }
 }
 

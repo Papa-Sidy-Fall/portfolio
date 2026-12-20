@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowUpRight, Mail, Phone } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { profile } from '../data';
 
 export default function Contact() {
+  const { t } = useTranslation();
   const [prepared, setPrepared] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -10,10 +12,10 @@ export default function Contact() {
     const form = new FormData(event.currentTarget);
     const subject = String(form.get('subject'));
     const body = [
-      'Bonjour Papa Sidy Fall,',
+      t('contact.greeting'),
       '',
-      `Nom : ${form.get('name')}`,
-      `E-mail : ${form.get('email')}`,
+      t('contact.draftName', { name: String(form.get('name')) }),
+      t('contact.draftEmail', { email: String(form.get('email')) }),
       '',
       String(form.get('message')),
     ].join('\n');
@@ -27,8 +29,8 @@ export default function Contact() {
       <div className="shell contact-grid" data-reveal>
         <div>
           <div className="section-heading">
-            <h2 id="contact-title">Parlons de<br />votre projet<span className="section-period">.</span></h2>
-            <p>Pour une mission, un recrutement ou une collaboration, écrivez-moi directement.</p>
+            <h2 id="contact-title">{t('contact.headingStart')}<br />{t('contact.headingEnd')}<span className="section-period">.</span></h2>
+            <p>{t('contact.description')}</p>
           </div>
           <ul className="contact-links">
             <li><a href={`mailto:${profile.email}`}><Mail size={19} aria-hidden="true" /> {profile.email}</a></li>
@@ -39,26 +41,26 @@ export default function Contact() {
             <a className="text-link" href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </div>
-        <form className="contact-form" onSubmit={handleSubmit} aria-label="Écrire un message">
+        <form className="contact-form" onSubmit={handleSubmit} aria-label={t('contact.form')}>
           <div className="form-row">
-            <label htmlFor="contact-name">Nom
+            <label htmlFor="contact-name">{t('contact.name')}
               <input id="contact-name" name="name" autoComplete="name" required />
             </label>
-            <label htmlFor="contact-email">E-mail
+            <label htmlFor="contact-email">{t('contact.email')}
               <input id="contact-email" name="email" type="email" autoComplete="email" required />
             </label>
           </div>
-          <label htmlFor="contact-subject">Sujet
+          <label htmlFor="contact-subject">{t('contact.subject')}
             <input id="contact-subject" name="subject" required />
           </label>
-          <label htmlFor="contact-message">Message
+          <label htmlFor="contact-message">{t('contact.message')}
             <textarea id="contact-message" name="message" rows={4} maxLength={600} required />
           </label>
           <button className="button button-primary" type="submit">
-            Ouvrir ma messagerie <ArrowUpRight size={18} aria-hidden="true" />
+            {t('contact.openMail')} <ArrowUpRight size={18} aria-hidden="true" />
           </button>
           <p className="form-note" role="status">
-            {prepared ? 'Vous pouvez envoyer le brouillon depuis votre application de messagerie.' : 'Le formulaire prépare un brouillon dans votre application de messagerie.'}
+            {t(prepared ? 'contact.draftReady' : 'contact.draftInfo')}
           </p>
         </form>
       </div>

@@ -4,7 +4,7 @@
 
 Présenter les réalisations, les compétences et le parcours de Papa Sidy Fall, développeur full-stack web et mobile à Dakar. Le site donne accès aux projets publics, au CV et aux coordonnées professionnelles.
 
-L’ordre de présentation est commun au portfolio et au CV.
+L’ordre de présentation est commun au portfolio et aux CV français et anglais.
 
 1. [ASC Sonatel](https://ascsonatel.com/) — plateforme communautaire avec actualités, activités, boutique et espace de gestion.
 2. [Gaindé Sportif](https://gaindesportif.com/) — boutique de maillots avec catalogue, personnalisation du flocage, suivi des commandes, administration et PWA. L’application utilise Next.js, TypeScript, NestJS, Prisma et PostgreSQL.
@@ -16,10 +16,11 @@ L’application de gestion salariale et la plateforme de location immobilière f
 ## Structure et conception
 
 - `src/pages/home/data.ts` contient les projets, leurs liens et les coordonnées du portfolio. Les captures sont associées aux projets par leur identifiant dans `public/projects/`, avec l’extension WebP.
+- Les textes français et anglais sont dans `src/i18n/local/`. Le bouton **EN** ou **FR** dans l’en-tête change la langue des sections, de la navigation et du formulaire. Le choix est mémorisé dans le navigateur. La première visite s’affiche en français.
 - Les captures montrent les sites publics. La carte Gaindé Sportif présente la page d’accueil du club, et son lien ouvre le domaine principal, qui redirige vers la boutique.
 - `src/index.css` rassemble les styles adaptatifs, les animations d’apparition et la perspective CSS 3D. Le portrait et les aperçus répondent au pointeur sur les appareils compatibles. Ils restent statiques quand la réduction des animations est activée.
 - Le formulaire de contact prépare un brouillon dans le logiciel de messagerie du visiteur. Le visiteur envoie le message depuis ce logiciel.
-- `cv/index.html` est la source HTML de consultation et d’impression. Le PDF A4 balisé utilise une colonne et du texte sélectionnable. Les liens sont cliquables. La version web du CV et son PDF sont inclus dans le build Vite, avec un chemin stable à `/cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf`.
+- `cv/index.html` et `cv/en/index.html` sont les sources de consultation et d’impression. Les deux PDF A4 balisés utilisent une colonne, du texte sélectionnable et des liens cliquables. Le portfolio propose le PDF qui correspond à la langue sélectionnée. Les chemins de téléchargement sont `/cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf` et `/cv/en/CV_Papa_Sidy_Fall_Web_Developer.pdf`.
 
 ## Développement local
 
@@ -36,11 +37,13 @@ npm run preview
 
 Les sources React et TypeScript sont compilées par Vite dans `out/`. Vercel exécute ce même build depuis le dépôt. Le build local est régénéré après chaque modification des sources ou du PDF.
 
-Pour modifier le CV, mettre à jour `cv/index.html`, puis imprimer le document A4 depuis Chrome avec les en-têtes et pieds de page du navigateur désactivés. Enregistrer le résultat dans `cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf`. Vérifier ensuite le document et l’ordre du texte extrait.
+Pour modifier un CV, mettre à jour la source dans le dossier de sa langue, puis imprimer le document A4 depuis Chrome avec les en-têtes et pieds de page du navigateur désactivés. Enregistrer le résultat sous le même nom de PDF et vérifier l’ordre du texte extrait.
 
 ```bash
 pdfinfo cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf
 pdftotext cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf -
+pdfinfo cv/en/CV_Papa_Sidy_Fall_Web_Developer.pdf
+pdftotext cv/en/CV_Papa_Sidy_Fall_Web_Developer.pdf -
 ```
 
 ## Vérifications du 20 décembre 2026
@@ -50,5 +53,6 @@ pdftotext cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf -
 - Chrome a été testé de 320 à 1 440 px. Les contrôles couvraient la navigation tactile et clavier, les ancres, « Autres réalisations », la réduction des animations et le formulaire en mode brouillon.
 - Axe n’a signalé aucune violation automatique WCAG A ou AA dans les vues testées à 390 et 1 440 px.
 - Le téléchargement du CV depuis le build local correspond au fichier du dossier `cv`. Le PDF comporte deux pages A4 et l’extraction du texte respecte l’ordre des projets et des autres réalisations.
+- La version bilingue a également passé le build, ESLint et TypeScript. Dans Chrome, les contrôles ont couvert le changement de langue par clic, toucher et clavier, sa persistance après rechargement, le formulaire anglais, l’affichage de 320 à 1 440 px et le téléchargement des deux PDF. Les deux fichiers téléchargés correspondent aux sources locales.
 
 La branche de publication est `main`. La version publique se vérifie sur [le portfolio Vercel](https://portfolio-red-six-75.vercel.app/) après construction, puis sur le lien de téléchargement du CV.

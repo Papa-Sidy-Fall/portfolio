@@ -1,36 +1,34 @@
+import { useTranslation } from 'react-i18next';
+
 export default function About() {
+  const { t } = useTranslation();
+
   return (
     <section id="apropos" className="section about-section" aria-labelledby="about-title">
       <div className="shell about-grid" data-reveal>
         <div className="section-heading">
-          <h2 id="about-title">À propos<span className="section-period">.</span></h2>
-          <p>
-            Développeur basé à Dakar, je travaille sur des applications métier et des sites destinés au public.
-            Je m’intéresse autant au parcours de l’utilisateur qu’à la structure de l’API et des données.
-          </p>
-          <p>
-            Mes projets m’ont amené à travailler sur la gestion de communautés, la vente en ligne et la logistique,
-            de la conception de l’interface à la mise en ligne.
-          </p>
+          <h2 id="about-title">{t('nav.about')}<span className="section-period">.</span></h2>
+          <p>{t('about.background')}</p>
+          <p>{t('about.experience')}</p>
         </div>
         <div className="about-panel">
-          <h3>Formation</h3>
+          <h3>{t('about.education')}</h3>
           <dl className="education">
             <div>
-              <dt>Master 2 Full-Stack</dt>
+              <dt>{t('about.masters')}</dt>
               <dd>Université numérique Cheikh Hamidou Kane · 2025–2026</dd>
             </div>
             <div>
-              <dt>Développement web et mobile</dt>
+              <dt>{t('about.training')}</dt>
               <dd>Orange Digital Center · Sonatel Academy</dd>
             </div>
             <div>
-              <dt>Licence Informatique</dt>
+              <dt>{t('about.bachelors')}</dt>
               <dd>Université numérique Cheikh Hamidou Kane</dd>
             </div>
           </dl>
-          <h3>Langues</h3>
-          <p>Français courant · Anglais intermédiaire · Wolof langue maternelle</p>
+          <h3>{t('about.languages')}</h3>
+          <p>{t('about.languageLevels')}</p>
         </div>
       </div>
     </section>

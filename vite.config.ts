@@ -74,13 +74,12 @@ export default defineConfig({
       input: {
         portfolio: resolve(__dirname, "index.html"),
         cv: resolve(__dirname, "cv/index.html"),
+        cvEn: resolve(__dirname, "cv/en/index.html"),
       },
       output: {
-        assetFileNames: (asset) => (
-          asset.names.includes("CV_Papa_Sidy_Fall_Developpeur_Web.pdf")
-            ? "cv/[name][extname]"
-            : "assets/[name]-[hash][extname]"
-        ),
+        assetFileNames: (asset) => asset.originalFileNames.find(
+          (file) => file.startsWith("cv/") && file.endsWith(".pdf"),
+        ) ?? "assets/[name]-[hash][extname]",
       },
     },
   },

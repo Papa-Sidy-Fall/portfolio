@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import Hero, { Header } from './components/Hero';
 import About from './components/About';
 import Projects from './components/Projects';
@@ -7,6 +8,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 export default function HomePage() {
+  const { t } = useTranslation();
   const main = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -27,7 +29,7 @@ export default function HomePage() {
 
   return (
     <>
-      <a className="skip-link" href="#contenu">Aller au contenu</a>
+      <a className="skip-link" href="#contenu">{t('nav.skip')}</a>
       <Header />
       <main id="contenu" ref={main} tabIndex={-1}>
         <Hero />

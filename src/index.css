@@ -95,6 +95,12 @@ main:focus {
   gap: 24px;
 }
 
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2vw, 23px);
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -169,6 +175,11 @@ main:focus {
 .button-small {
   min-height: 40px;
   padding: 8px 13px;
+}
+
+.language-toggle {
+  gap: 6px;
+  min-height: 44px;
 }
 
 .button-primary {
@@ -846,6 +857,11 @@ main:focus {
 
   .shell {
     width: calc(100% - 36px);
+  }
+
+  .header-inner,
+  .header-actions {
+    gap: 8px;
   }
 
   .menu-toggle {

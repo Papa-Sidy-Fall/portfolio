@@ -70,6 +70,19 @@ export default defineConfig({
   build: {
     sourcemap: true,
     outDir: "out",
+    rollupOptions: {
+      input: {
+        portfolio: resolve(__dirname, "index.html"),
+        cv: resolve(__dirname, "cv/index.html"),
+      },
+      output: {
+        assetFileNames: (asset) => (
+          asset.names.includes("CV_Papa_Sidy_Fall_Developpeur_Web.pdf")
+            ? "cv/[name][extname]"
+            : "assets/[name]-[hash][extname]"
+        ),
+      },
+    },
   },
   resolve: {
     alias: {

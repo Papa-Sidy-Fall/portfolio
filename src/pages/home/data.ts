@@ -1,179 +1,103 @@
-export type ProjectLinkType = 'live' | 'github';
+export const profile = {
+  email: 'papasidyfall03@gmail.com',
+  phone: '+221775943708',
+  phoneLabel: '+221 77 594 37 08',
+  github: 'https://github.com/Papa-Sidy-Fall',
+  linkedin: 'https://www.linkedin.com/in/papa-sidy-fall-8a1047223/',
+};
 
-export interface PortfolioProject {
-  id: number;
-  title: string;
-  category: string;
-  description: string;
-  technologies: string[];
-  link: string;
-  linkType: ProjectLinkType;
-  icon: string;
-  featured?: boolean;
-}
-
-export const portfolioProjects: PortfolioProject[] = [
+export const featuredProjects = [
   {
-    id: 1,
-    title: 'ASC SONATEL',
-    category: 'Plateforme communautaire, sportive et administrative',
+    slug: 'asc-sonatel',
+    title: 'ASC Sonatel',
+    category: 'Plateforme communautaire',
     description:
-      "Plateforme web qui centralise la vie du club avec actualités, activités sportives et culturelles, boutique, espace membre, administration, échanges sociaux et live.",
-    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Prisma', 'PostgreSQL'],
+      'Un espace pour suivre les actualités du club, retrouver ses activités sportives et culturelles et échanger entre membres. La plateforme comprend aussi une boutique et un espace de gestion.',
+    technologies: ['React', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL'],
     link: 'https://ascsonatel.com/',
-    linkType: 'live',
-    icon: 'ri-team-line',
-    featured: true,
+    imageAlt: 'Page d’accueil du site ASC Sonatel',
   },
   {
-    id: 2,
-    title: 'Don de Sang',
-    category: 'Application de gestion et coordination du don de sang',
+    slug: 'gainde-sportif',
+    title: 'Gaindé Sportif',
+    category: 'Boutique en ligne · PWA',
     description:
-      "Application web de gestion du don de sang au Senegal pour les donneurs, les hopitaux et le CNTS avec rendez-vous, urgences, campagnes, stocks et messagerie.",
-    technologies: ['React', 'TypeScript', 'Vite', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
-    link: 'https://frontdondesang.vercel.app',
-    linkType: 'live',
-    icon: 'ri-heart-3-line',
-    featured: true,
+      'Une boutique de maillots avec catalogue, personnalisation du flocage et suivi des commandes. L’équipe peut gérer ses produits et son stock dans un espace dédié.',
+    technologies: ['Next.js', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL'],
+    link: 'https://gaindesportif.com/',
+    imageAlt: 'Page d’accueil de Gaindé Sportif, en vert et or',
   },
   {
-    id: 3,
-    title: 'Gestion Salariale',
-    category: 'Application web full-stack',
+    slug: 'i-logistics',
+    title: 'I-LOGISTICS',
+    category: 'Site vitrine B2B · Logistique',
     description:
-      'Gestion des employes, presences, paiements et generation de bulletins de salaire dans une interface de suivi metier complete.',
-    technologies: ['Node.js', 'TypeScript', 'React', 'Prisma', 'PostgreSQL'],
-    link: 'https://github.com/Papa-Sidy-Fall/Gestion-salariale',
-    linkType: 'github',
-    icon: 'ri-wallet-3-line',
+      'Un site bilingue pour une entreprise de transit et de transport à Dakar. Il présente les services de fret et de dédouanement, avec un parcours de demande de devis et une FAQ interactive.',
+    technologies: ['Next.js', 'TypeScript', 'Motion', 'PHP'],
+    link: 'https://logistics-senegal.com/',
+    imageAlt: 'Page d’accueil du site logistique I-LOGISTICS',
   },
   {
-    id: 4,
+    slug: 'don-de-sang',
+    title: 'Don de sang',
+    category: 'Application web · Santé',
+    description:
+      'Une application conçue pour coordonner les dons entre donneurs, hôpitaux et CNTS. Elle regroupe la prise de rendez-vous, les campagnes, les demandes urgentes et le suivi des stocks.',
+    technologies: ['React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL'],
+    link: 'https://frontdondesang.vercel.app/',
+    imageAlt: 'Page d’accueil de l’application Don de sang',
+  },
+];
+
+export const otherProjects = [
+  {
+    title: 'Application de gestion salariale',
+    description: 'Gestion des employés, des présences et des paies, avec génération de bulletins.',
+    repository: 'Gestion-salariale',
+  },
+  {
+    title: 'Plateforme de location immobilière',
+    description: 'Recherche et publication d’annonces, demandes de visite et messagerie.',
+    repository: 'frontendLocationDeMaison',
+  },
+  {
     title: 'OmPay',
-    category: 'Paiement mobile',
-    description:
-      "Systeme de paiement mobile avec gestion de comptes, verification OTP par SMS, depots, transferts, paiements marchands et historique des transactions.",
-    technologies: ['Flutter', 'Laravel', 'PHP', 'MySQL'],
-    link: 'https://github.com/Papa-Sidy-Fall/ompay-api-avec-dart',
-    linkType: 'github',
-    icon: 'ri-smartphone-line',
+    description: 'Application de paiement mobile avec transferts, paiements marchands et vérification par SMS.',
+    repository: 'ompay-api-avec-dart',
   },
   {
-    id: 5,
-    title: 'Location de Maison',
-    category: 'Plateforme immobiliere',
-    description:
-      'Plateforme de location de maisons avec recherche, publication d annonces, demandes de visite, messagerie et tableau de bord pour les utilisateurs.',
-    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Prisma', 'MySQL'],
-    link: 'https://github.com/Papa-Sidy-Fall/frontendLocationDeMaison',
-    linkType: 'github',
-    icon: 'ri-home-5-line',
-  },
-  {
-    id: 6,
     title: 'Photol Diaye',
-    category: 'Marketplace web',
-    description:
-      'Marketplace permettant aux vendeurs de publier des produits avec images, et aux clients de consulter, liker, promouvoir et discuter via chat integre.',
-    technologies: ['Angular', 'Node.js', 'Express', 'Prisma', 'MySQL'],
-    link: 'https://github.com/Papa-Sidy-Fall/photol-diaye',
-    linkType: 'github',
-    icon: 'ri-store-2-line',
+    description: 'Marketplace avec publication de produits et messagerie intégrée.',
+    repository: 'photol-diaye',
   },
   {
-    id: 7,
-    title: 'Gestion des Taches',
-    category: 'Application full-stack de productivite',
-    description:
-      'Application de gestion des taches avec authentification, upload d images et d audios, notifications temps reel et workflow automatique.',
-    technologies: ['React', 'TypeScript', 'Node.js', 'Prisma', 'MySQL'],
-    link: 'https://github.com/Papa-Sidy-Fall/projet-todo-avecAPIFRONT',
-    linkType: 'github',
-    icon: 'ri-checkbox-multiple-line',
+    title: 'Gestion des tâches',
+    description: 'Suivi des tâches avec pièces jointes et notifications en temps réel.',
+    repository: 'projet-todo-avecAPIFRONT',
   },
   {
-    id: 8,
     title: 'GP du Monde',
-    category: 'Gestion de cargaisons',
-    description:
-      'Plateforme logistique pour la creation, le suivi et la gestion de cargaisons maritimes, aeriennes et routieres avec monitoring des colis et clients.',
-    technologies: ['PHP', 'TypeScript', 'JavaScript', 'MySQL'],
-    link: 'https://github.com/Papa-Sidy-Fall/GP-du-Monde',
-    linkType: 'github',
-    icon: 'ri-truck-line',
+    description: 'Création et suivi de cargaisons maritimes, aériennes et routières.',
+    repository: 'GP-du-Monde',
   },
   {
-    id: 9,
     title: 'SunuWhats',
-    category: 'Messagerie instantanee',
-    description:
-      "Application de messagerie inspiree de WhatsApp avec gestion de contacts et groupes, echanges texte, audio, images et videos.",
-    technologies: ['JavaScript', 'Vite', 'Tailwind CSS', 'JSON Server'],
-    link: 'https://github.com/Papa-Sidy-Fall/SunuWhats',
-    linkType: 'github',
-    icon: 'ri-chat-3-line',
+    description: 'Messagerie de groupe et individuelle avec échanges de médias.',
+    repository: 'SunuWhats',
   },
   {
-    id: 10,
     title: 'MAXITSA',
-    category: 'Plateforme bancaire web',
-    description:
-      'Application bancaire pour la gestion de comptes, la consultation des transactions avec filtres et la recherche de comptes par numero de telephone.',
-    technologies: ['PHP', 'PostgreSQL'],
-    link: 'https://github.com/Papa-Sidy-Fall/MAXITSA',
-    linkType: 'github',
-    icon: 'ri-bank-line',
+    description: 'Gestion de comptes bancaires et consultation des transactions.',
+    repository: 'MAXITSA',
   },
   {
-    id: 11,
-    title: 'API Bancaire',
-    category: 'API REST Laravel',
-    description:
-      'API REST pour la gestion de comptes bancaires avec authentification, filtrage, pagination, cache et gestion des comptes epargne ou cheque.',
-    technologies: ['Laravel', 'PHP 8.1', 'MySQL'],
-    link: 'https://github.com/Papa-Sidy-Fall/api-bancaire',
-    linkType: 'github',
-    icon: 'ri-code-box-line',
+    title: 'API bancaire',
+    description: 'API REST Laravel de gestion de comptes, avec authentification, filtrage et pagination.',
+    repository: 'api-bancaire',
   },
   {
-    id: 12,
-    title: 'Gestion des Apprenants',
-    category: 'Plateforme de suivi',
-    description:
-      "Plateforme de gestion d apprenants avec authentification multi-roles, suivi, tri et controle d acces pour admin, formateur et apprenant.",
-    technologies: ['PHP', 'MySQL'],
-    link: 'https://github.com/Papa-Sidy-Fall/ges_apprenant',
-    linkType: 'github',
-    icon: 'ri-graduation-cap-line',
+    title: 'Gestion des apprenants',
+    description: 'Suivi des apprenants et contrôle d’accès pour plusieurs rôles.',
+    repository: 'ges_apprenant',
   },
 ];
-
-export const profileMetrics = [
-  { value: '12+', label: 'projets presentes' },
-  { value: '15+', label: 'technologies pratiquees' },
-  { value: 'M2', label: 'full-stack en cours' },
-];
-
-export const educationHighlights = [
-  {
-    title: 'Master 2 Full-Stack',
-    description: "2025-2026, Conception et Developpement d Applications Web et Mobile Full-Stack a l Universite Numerique Cheikh Amidou Kane.",
-  },
-  {
-    title: 'ODC Sonatel',
-    description: 'Alumni Orange Digital Center / Sonatel Academie en developpement web et mobile full-stack.',
-  },
-  {
-    title: 'Licence Informatique',
-    description: "Developpement d Application Web, Mobile et Gaming a l Universite Numerique Cheikh Amidou Kane.",
-  },
-];
-
-export const certifications = [
-  'Getting Started with Azure DevOps Boards',
-  'Bonnes pratiques DevOps et integration continue',
-  'UX/UI Design et rigueur produit',
-];
-
-export const languages = ['Francais courant', 'Anglais intermediaire', 'Wolof langue maternelle'];

@@ -3,238 +3,312 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV Développeur Full-Stack Web & Mobile</title>
+    <meta name="author" content="Papa Sidy Fall">
+    <meta name="description" content="CV de Papa Sidy Fall, développeur Web Full-Stack et Mobile">
+    <title>CV Papa Sidy Fall - Développeur Web Full-Stack et Mobile</title>
     <style>
+        @page {
+            size: A4;
+            margin: 13mm 15mm 13mm 15mm;
+        }
+
         * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: #333;
+            background: #ffffff;
+            color: #171717;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11pt;
+            line-height: 1.4;
         }
-        body {
-            background: #f5f5f5;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-        }
-        .container {
-            background: #fff;
-            max-width: 900px;
+
+        main {
             width: 100%;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
-            padding: 30px;
-            border-radius: 10px;
         }
+
         header {
+            margin-bottom: 4mm;
             text-align: center;
-            margin-bottom: 30px;
         }
-        header h1 {
-            font-size: 2.5rem;
-            color: #2c3e50;
+
+        h1 {
+            margin: 0;
+            color: #17324d;
+            font-size: 22pt;
+            line-height: 1.1;
+            letter-spacing: 0.2px;
         }
-        header h2 {
-            font-size: 1.2rem;
-            color: #7f8c8d;
-            margin-top: 10px;
+
+        .job-title {
+            margin: 1.5mm 0 2.5mm;
+            color: #1d5d87;
+            font-size: 12.5pt;
+            font-weight: 700;
         }
-        .contact {
-            margin-top: 10px;
-            font-size: 0.95rem;
+
+        .contact-line {
+            margin: 0.8mm 0;
+            font-size: 9.4pt;
         }
+
+        .download-link {
+            margin: 1rem 0 0;
+            font-weight: 700;
+        }
+
+        a {
+            color: #0d4f78;
+            text-decoration: none;
+        }
+
         section {
-            margin-bottom: 30px;
+            margin: 0 0 3.8mm;
         }
-        h3,h4 {
-            border-bottom: 2px solid #3498db;
-            padding-bottom: 5px;
-            margin-bottom: 15px;
-            color: #3498db;
+
+        h2 {
+            margin: 0 0 2mm;
+            padding-bottom: 1mm;
+            border-bottom: 1.2px solid #1d5d87;
+            color: #17324d;
+            font-size: 11.3pt;
+            line-height: 1.2;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
         }
+
+        h3 {
+            margin: 0;
+            color: #111111;
+            font-size: 11.2pt;
+            line-height: 1.25;
+        }
+
+        p {
+            margin: 0;
+        }
+
+        .skills p {
+            margin-bottom: 1.2mm;
+        }
+
+        .skills strong {
+            color: #17324d;
+        }
+
+        .entry {
+            margin-bottom: 3.2mm;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .entry-date {
+            margin: 0.5mm 0 1mm;
+            color: #333333;
+            font-size: 10pt;
+            font-weight: 700;
+        }
+
+        .entry-subtitle {
+            margin: 1mm 0;
+            color: #1d5d87;
+            font-weight: 700;
+        }
+
         ul {
-            list-style: none;
+            margin: 1mm 0 0 5mm;
+            padding: 0;
         }
+
         li {
-            margin-bottom: 10px;
+            margin-bottom: 0.8mm;
+            padding-left: 0.5mm;
         }
-        .skills span {
-            background: #ecf0f1;
-            padding: 8px 12px;
-            border-radius: 20px;
-            margin: 5px;
-            display: inline-block;
+
+        .stack {
+            margin-top: 1mm;
+            color: #333333;
+            font-size: 10pt;
         }
-        @media screen and (max-width: 600px) {
-            header h1 {
-                font-size: 1.8rem;
+
+        .formation-line {
+            margin-bottom: 2mm;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .formation-line strong {
+            color: #17324d;
+        }
+
+        .compact-list {
+            margin-top: 0;
+        }
+
+        .final-line {
+            margin-top: 1mm;
+            font-style: italic;
+        }
+
+        .continued {
+            break-before: page;
+            page-break-before: always;
+        }
+
+        @media screen {
+            html {
+                background: #edf1f5;
             }
-            header h2 {
-                font-size: 1rem;
+
+            body {
+                margin: 0 auto;
+                max-width: 210mm;
+                min-height: 297mm;
+                padding: clamp(1rem, 6vw, 15mm);
+                box-shadow: 0 0 12px rgba(0, 0, 0, 0.14);
+                overflow-wrap: anywhere;
             }
-            .container {
-                padding: 15px;
+
+            a {
+                text-decoration: underline;
+                text-underline-offset: 2px;
+            }
+        }
+
+        @media print {
+            .download-link {
+                display: none;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <main>
         <header>
             <h1>Papa Sidy Fall</h1>
-            <h2>Développeur Full-Stack Web & Mobile</h2>
-            <div class="contact">
-                Email et Tel : papasidyfall03@gmail.com | 📞 +221 77 594 37 08 <br>
-                Lien Github: <a href="https://github.com/Papa-Sidy-Fall">https://github.com/Papa-Sidy-Fall</a> <br>
-                linkedin: <a href="https://www.linkedin.com/in/papa-sidy-fall-8a1047223/">https://www.linkedin.com/in/papa-sidy-fall-8a1047223/</a><br>
-                Lien Porfolio: <a href=""></a>
-            </div>
+            <p class="job-title">Développeur Web Full-Stack et Mobile</p>
+            <p class="contact-line">
+                Sénégal | <a href="tel:+221775943708">+221 77 594 37 08</a> |
+                <a href="mailto:papasidyfall03@gmail.com">papasidyfall03@gmail.com</a>
+            </p>
+            <p class="contact-line">
+                <a href="https://portfolio-red-six-75.vercel.app/">portfolio-red-six-75.vercel.app</a> |
+                <a href="https://github.com/Papa-Sidy-Fall">github.com/Papa-Sidy-Fall</a>
+            </p>
+            <p class="contact-line">
+                <a href="https://www.linkedin.com/in/papa-sidy-fall-8a1047223/">linkedin.com/in/papa-sidy-fall-8a1047223</a>
+            </p>
+            <p class="download-link">
+                <a href="./CV_Papa_Sidy_Fall_Developpeur_Web.pdf" download>Télécharger le CV (PDF)</a>
+            </p>
         </header>
 
-        <section>
-            <h3>Résumé Professionnel</h3>
+        <section aria-labelledby="profil">
+            <h2 id="profil">Profil professionnel</h2>
             <p>
-                Développeur Full-Stack Web et Mobile passionné, avec une solide maîtrise des technologies modernes 
-                (JavaScript, PHP, React, Flutter...). Formé aux bonnes pratiques DevOps, à l’UX/UI Design 
-                et à l'intégration continue. Capable de concevoir des applications performantes, responsives 
-                et bien structurées, avec une approche centrée sur la qualité, l’expérience utilisateur 
-                et la rigueur technique.
+                Développeur web full-stack et mobile formé à Orange Digital Center et en Master 2. Conception
+                d’interfaces responsives en React et Next.js, d’applications Flutter et d’API REST avec Node.js,
+                Express et NestJS. Expérience en authentification, bases de données PostgreSQL, tests automatisés
+                et déploiement continu.
             </p>
         </section>
-        <section>
-            <h3>Projets Réalisés</h3>
-            <ul>
-                <li><strong>Plateforme web de gestion communautaire, sportive et administrative de l’ASC SONATEL.</strong>:
-                    Le projet ASC SONATEL est une plateforme web qui centralise la vie du club, avec actualités, activités sportives et culturelles, communauté, boutique et espace membre.
-                    Il permet aussi la gestion des membres, des événements, des équipes, du contenu, des échanges sociaux, de l’administration et même du live.
-                    Le frontend est développé avec React, TypeScript, Vite, Tailwind CSS, React Router, i18next et Recharts.
-                    Le backend utilise Node.js, Express, TypeScript, Prisma et PostgreSQL, avec JWT/refresh token, Socket.io, Cloudinary, web-push et XLSX pour l’import Excel.
-                </li>
-                <li>
-                    <strong>Application de gestion et coordination du don de sang au Sénégal</strong>:
-                    une application web de gestion du don de sang pour les donneurs, les hôpitaux et le CNTS.
-                    Elle permet l’inscription, la prise de rendez-vous, la gestion des stocks, des urgences, des campagnes et de la messagerie.
-                    Le frontend utilise React, TypeScript et Vite, et le backend utilise Node.js, Express, TypeScript, Prisma et PostgreSQL.
 
-                </li>
-                <li>
-                    <strong>Application de gestion salariale</strong>:
-                    Développement d'une application web full-stack de gestion salariale complète utilisant Node.js,
-                    TypeScript, Prisma et React et PostgreSQL comme base de données pour la gestion des employés, présences, paiements et génération de 
-                    bulletins de salaire.
-                </li>
-                <li>
-                    <strong>Application de paiement mobile</strong>:
-                    Cette application est OmPay, un système de paiement mobile complet qui permet aux utilisateurs de gérer leurs comptes financiers via
-                    une interface console. Elle offre des fonctionnalités comme l'inscription et la connexion sécurisées avec vérification OTP par SMS, la 
-                    consultation du solde, les paiements marchands, les transferts d'argent, les dépôts, et l'historique des transactions. Le front console 
-                    a été développé en Flutter pour une interface utilisateur interactive et réactive, tandis que l'API backend utilise PHP avec le framework 
-                    Laravel pour une architecture robuste et scalable. La base de données principale est MySQL.
-                </li>
-                <li><strong>Application de location de maison</strong>:
-                    C’est une plateforme de location de maisons où l’on peut rechercher, consulter et publier des annonces.
-                    Les utilisateurs peuvent aussi envoyer des messages, demander des visites et gérer leurs publications via un dashboard.
-                    Le frontend est développé avec React, TypeScript, Vite et Tailwind CSS.
-                    Le backend utilise Node.js, Express, Prisma et MySQL, avec JWT, bcrypt, Zod et Multer.
-                </li>
-                 <li>
-                    <strong>Application web de marketplace</strong>:Photol Diaye est une application web de marketplace développée avec Angular pour 
-                    le frontend et Node.js/Express avec Prisma pour le backend et MySQL comme base de données, permettant aux vendeurs de publier des 
-                    produits avec images et aux clients de les consulter, ajouter aux favoris, liker, acheter des points
-                    VIP pour promotion, et communiquer via chat intégré.
-                </li>
-                <li>
-                    <strong>Application de gestion des tâches</strong> :Développement d'une application web full-stack de gestion 
-                    de tâches avec authentification utilisateur, upload d'images et d'audios, notifications en temps réel et
-                    workflow automatique, utilisant React pour le frontend et Node.js/TypeScript/Prisma pour le backend.
-                </li>
-                  <li>
-                    <strong>Application de Gestion de Cargaisons</strong> :
-                    Application web de gestion logistique développée en PHP, TypeScript, JavaScript,
-                    HTML et CSS pour GP du Monde et MySQL comme base de données, permettant la création, le 
-                    suivi et la gestion de cargaisons maritimes, aériennes et routières, ainsi que l'enregistrement
-                    et le monitoring des colis et clients avec interfaces dédiées pour gestionnaires et utilisateurs finaux.
-                </li>
-                  <li>
-                    <strong>Application de messagerie instantanée</strong> :
-                    Développement d'une application web de messagerie instantanée similaire
-                    à WhatsApp utilisant JavaScript, Vite, Tailwind CSS et JSON Server, permettant l'authentification des
-                    utilisateurs, la gestion de contacts et de groupes, ainsi que l'échange de messages texte, audio, images
-                    et vidéos.
-                </li>
-                   <li>
-                    <strong>Application de gestion de comptes et de transactions financières.</strong> :
-                    L'application est une plateforme web bancaire développée en PHP  et PostgreSQL comme base de données 
-                    pour Max It SA, permettant aux clients de gérer leurs comptes (principal et secondaires), consulter
-                    les transactions avec filtres, et offrant aux commerciaux un module de recherche de comptes par 
-                    numéro de téléphone.
-                </li>
-                <li>
-                    <strong>API REST bancaire</strong>:
-                    Ce projet est une API REST bancaire développée avec Laravel (framework PHP) pour permettre la
-                    gestion des comptes bancaires, incluant l'authentification des utilisateurs, la création et consultation
-                    des comptes (épargne/chèque), ainsi que des fonctionnalités avancées comme le filtrage, la pagination et 
-                    la mise en cache. Il utilise PHP 8.1 comme langage principal et MySQL comme base de données.
-                </li>
-                  <li>
-                    <strong>Application de gestion des apprenants</strong> :
-                    Réalisation d’une plateforme de gestion d’apprenants en php avec système 
-                    d’authentification multi-rôles (admin, formateur, apprenant) 
-                    et fonctionnalités de suivi, tri et contrôle d’accès.
-                </li>
+        <section class="skills" aria-labelledby="competences">
+            <h2 id="competences">Compétences techniques</h2>
+            <p><strong>Frontend</strong> — React, Next.js, TypeScript, JavaScript, HTML5, CSS3, Tailwind CSS, Vite, Angular, PWA</p>
+            <p><strong>Backend et API</strong> — Node.js, NestJS, Express, PHP, API REST, JWT, Socket.IO, validation et sécurité</p>
+            <p><strong>Mobile</strong> — Flutter, Dart, biométrie, stockage sécurisé, permissions Android/iOS</p>
+            <p><strong>Données</strong> — PostgreSQL, MySQL, MongoDB, Prisma ORM, modélisation UML</p>
+            <p><strong>DevOps et tests</strong> — Git, GitHub Actions, CI/CD, Docker, Dokploy, Linux, Vitest, Playwright, Flutter Test</p>
+            <p><strong>Conception</strong> — UX/UI, Figma, responsive design, SEO technique, Agile/Scrum, documentation</p>
+        </section>
+
+        <section aria-labelledby="experience">
+            <h2 id="experience">Expérience et projets techniques</h2>
+
+            <article class="entry">
+                <h3>Sonatel, Dakar — Stagiaire développeur web et mobile full-stack</h3>
+                <p class="entry-date">2026 – Aujourd’hui</p>
+                <p class="entry-subtitle">ASC Sonatel — Plateforme web et application mobile · <a href="https://ascsonatel.com/">ascsonatel.com</a></p>
+                <ul>
+                    <li>Conception d’une plateforme associative en React, TypeScript, Vite et Tailwind CSS pour les actualités, les activités, les équipes, la boutique et l’administration.</li>
+                    <li>Développement d’une application Flutter Android/iOS connectée à la même API, avec biométrie, profil, podomètre, points, classements, notifications et boutique.</li>
+                    <li>Développement d’une API REST Node.js et Express avec Prisma et PostgreSQL, authentification JWT, contrôle des rôles, temps réel avec Socket.IO, téléversement de médias et import Excel.</li>
+                    <li>Automatisation du déploiement avec GitHub Actions, Docker et Dokploy sur VPS Hostinger. Migrations PostgreSQL, tests backend et Flutter, builds Android signés et procédures de sauvegarde.</li>
+                </ul>
+            </article>
+
+            <article class="entry">
+                <h3>Gaindé Sportif — Boutique e-commerce de maillots</h3>
+                <p class="entry-subtitle"><a href="https://gaindesportif.com/">gaindesportif.com</a></p>
+                <ul>
+                    <li>Développement du catalogue et du parcours de commande, avec personnalisation du flocage, aperçu recto verso et suivi dans l’espace client.</li>
+                    <li>Création d’un espace d’administration du catalogue et des commandes, d’une API REST et d’une Progressive Web App (PWA) installable.</li>
+                </ul>
+                <p class="stack"><strong>Technologies</strong> — Next.js, TypeScript, Tailwind CSS, NestJS, Prisma, PostgreSQL</p>
+            </article>
+        </section>
+
+        <section class="continued" aria-labelledby="projets-suite">
+            <h2 id="projets-suite">Expérience et projets techniques — suite</h2>
+
+            <article class="entry">
+                <h3>I-LOGISTICS — Refonte du site vitrine de transit et de fret</h3>
+                <p class="entry-subtitle"><a href="https://logistics-senegal.com/">logistics-senegal.com</a></p>
+                <ul>
+                    <li>Refonte du site vitrine en français et en anglais, avec interface responsive, animations Motion et visuels de transport en 3D CSS.</li>
+                    <li>Intégration d’un formulaire de devis avec envoi PHP/SMTP et d’un assistant FAQ bilingue.</li>
+                    <li>Déploiement sur Hostinger et SEO technique avec sitemap et Google Search Console.</li>
+                </ul>
+                <p class="stack"><strong>Technologies</strong> — Next.js, React, TypeScript, Motion, CSS, PHP</p>
+            </article>
+
+            <article class="entry">
+                <h3>Don de sang — Application de coordination au Sénégal</h3>
+                <p class="entry-subtitle"><a href="https://frontdondesang.vercel.app/">frontdondesang.vercel.app</a></p>
+                <ul>
+                    <li>Réalisation d’une application de prise de rendez-vous pour les donneurs, les hôpitaux et le CNTS, avec inscriptions, gestion des stocks, urgences, campagnes et messagerie.</li>
+                    <li>Conception d’interfaces React et TypeScript reliées à une API REST Node.js et Express, avec Prisma et PostgreSQL.</li>
+                </ul>
+            </article>
+        </section>
+
+        <section aria-labelledby="autres-realisations">
+            <h2 id="autres-realisations">Autres réalisations</h2>
+            <ul class="compact-list">
+                <li><strong>Application de gestion salariale</strong> — Suivi des employés, présences, paiements et bulletins de salaire. React, TypeScript, Node.js, Express, Prisma, PostgreSQL.</li>
+                <li><strong>Plateforme de location immobilière</strong> — Annonces, demandes de visite, messagerie, tableau de bord et authentification JWT. React, TypeScript, Tailwind CSS, Node.js, Express, Prisma, MySQL.</li>
+                <li>Marketplace Angular et Node.js, gestion de tâches avec notifications en temps réel, gestion de cargaisons en PHP et MySQL, messagerie web et applications bancaires.</li>
             </ul>
         </section>
 
-
-        <section>
-            <h3>Compétences Techniques</h3>
-            <div class="skills">
-                <span>HTML5</span><span>CSS3</span><span>UML</span><span>Tailwind CSS</span><span>JavaScript (ES6+)</span><span>TypeScript</span><span>React</span>
-                <span>Node.js</span><span>express.js</span><span>Angular</span>
-                <span>PHP</span><span>Laravel</span><span>MongoDB</span><span>MySQL</span>
-                <span>PostgreSQL</span><span>Github</span><span>Docker</span><span>kubernetes</span>
-                <span>UI/UX Design</span><span>Figma</span><span>Canvas</span><span>Dart</span>
-                <span>Flutter</span></span><span>Bonne Maitrise de l'Intelligence Artificielle</span>
-            </div>
+        <section aria-labelledby="formation">
+            <h2 id="formation">Formation et certifications</h2>
+            <p class="formation-line"><strong>2026 — Orange Digital Center / Sonatel Academy</strong><br>Formation Développement Web et Mobile Full-Stack</p>
+            <p class="formation-line"><strong>2025–2026 — Université Numérique Cheikh Hamidou Kane</strong><br>Master 2, Conception et Développement d'Applications Web et Mobile Full-Stack</p>
+            <p class="formation-line"><strong>2024–2025 — Université Numérique Cheikh Hamidou Kane</strong><br>Master 1, Conception et Développement d'Applications Web et Mobile Full-Stack</p>
+            <p class="formation-line"><strong>2023 — Université Numérique Cheikh Hamidou Kane</strong><br>Licence en Informatique, Développement d'Applications Web, Mobile et Gaming</p>
+            <p class="formation-line"><strong>Certification</strong><br>Getting Started with Azure DevOps Boards</p>
         </section>
 
-        <section>
-            <h3>Soft Skills</h3>
-            <ul>
-                <li>Esprit d’analyse et de résolution de problèmes</li>
-                <li>Excellente communication et travail en équipe (collaboration Agile/Scrum)</li>
-                <li>Autonomie et capacité d’apprentissage rapide</li>
-                <li>Curiosité technique et veille technologique constante</li>
-                <li>Adaptabilité face aux nouveaux outils, frameworks et environnements</li>
-                <li>Rigueur, sens du détail et respect des délais</li>
-                <li>Capacité à documenter et à vulgariser des solutions techniques</li>
-            </ul>
-        </section>
-        <section>
-            <h3>Certifications & Formations</h3>
-            <ul>
-                <li>2026 : ALumni à l'Orange Digital Center (Sonatel Académie) – Développement Web et Mobile Full-Stack</li>
-                <li>Certification : Getting Started with Azure DevOps Boards</li>
-                <li>2024-2025 : Master 1 en Conception et Développement d’Applications Web et Mobile Full-Stack – Université Numérique Cheikh Amidou Kane</li>
-                <li>2025-2026 : Master 2 en Conception et Développement d’Applications Web et Mobile Full-Stack – Université Numérique Cheikh Amidou Kane</li>
-                <li>2023 : Licence en Informatique, Développement D'Application Web, Mobile et Gaming – Université Numérique Cheikh Amidou Kane</li>
+        <section aria-labelledby="qualites">
+            <h2 id="qualites">Qualités professionnelles</h2>
+            <ul class="compact-list">
+                <li>Analyse et résolution de problèmes, autonomie et apprentissage rapide.</li>
+                <li>Communication, travail en équipe Agile/Scrum, rigueur et respect des délais.</li>
+                <li>Documentation et vulgarisation de solutions techniques.</li>
             </ul>
         </section>
 
-        <section>
-            <h3>Langues</h3>
-            <ul>
-                <li>Français : Courant</li>
-                <li>Anglais : Intermédiaire</li>
-                <li>Wolof : Langue maternelle</li>
-            </ul>
+        <section aria-labelledby="langues">
+            <h2 id="langues">Langues</h2>
+            <p>Français courant | Anglais intermédiaire | Wolof langue maternelle</p>
+            <p class="final-line">Références disponibles sur demande.</p>
         </section>
-
-        <section>
-            <h4>Référents</h4>
-            <p>M. Birane Baila Wane Coach, Orange Digital Center +221 77 766 95 95</p>
-            <p>M. Aly Tall Niang Coach Orange Digital Center +221 77 182 54 14</p>
-        </section>
-    </div>
+    </main>
 </body>
 </html>

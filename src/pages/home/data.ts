@@ -6,26 +6,33 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/papa-sidy-fall-8a1047223/',
 };
 
+export const projectLinks = {
+  'asc-sonatel': 'https://ascsonatel.com/',
+  'gainde-sportif': 'https://gaindesportif.com/',
+  'i-logistics': 'https://logistics-senegal.com/',
+  'don-de-sang': 'https://frontdondesang.vercel.app/',
+};
+
 export const featuredProjects = [
   {
     slug: 'asc-sonatel',
     technologies: ['React', 'TypeScript', 'Node.js', 'Prisma', 'PostgreSQL'],
-    link: 'https://ascsonatel.com/',
+    link: projectLinks['asc-sonatel'],
   },
   {
     slug: 'gainde-sportif',
     technologies: ['Next.js', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL'],
-    link: 'https://gaindesportif.com/',
+    link: projectLinks['gainde-sportif'],
   },
   {
     slug: 'i-logistics',
     technologies: ['Next.js', 'TypeScript', 'Motion', 'PHP'],
-    link: 'https://logistics-senegal.com/',
+    link: projectLinks['i-logistics'],
   },
   {
     slug: 'don-de-sang',
     technologies: ['React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL'],
-    link: 'https://frontdondesang.vercel.app/',
+    link: projectLinks['don-de-sang'],
   },
 ] as const;
 

@@ -3,6 +3,18 @@
   "framework": "vite",
   "buildCommand": "npm run build",
   "outputDirectory": "out",
+  "redirects": [
+    {
+      "source": "/cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf",
+      "destination": "/cv/CV_Papa_Sidy_Fall_Developpeur_Web_FR.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/cv/en/CV_Papa_Sidy_Fall_Web_Developer.pdf",
+      "destination": "/cv/en/CV_Papa_Sidy_Fall_Web_Developer_EN.pdf",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",

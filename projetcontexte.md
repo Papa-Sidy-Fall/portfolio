@@ -20,7 +20,15 @@ L’application de gestion salariale et la plateforme de location immobilière f
 - Les captures montrent les sites publics. La carte Gaindé Sportif présente la page d’accueil du club, et son lien ouvre le domaine principal, qui redirige vers la boutique.
 - `src/index.css` rassemble les styles adaptatifs, les animations d’apparition et la perspective CSS 3D. Le portrait et les aperçus répondent au pointeur sur les appareils compatibles. Ils restent statiques quand la réduction des animations est activée.
 - Le formulaire de contact prépare un brouillon dans le logiciel de messagerie du visiteur. Le visiteur envoie le message depuis ce logiciel.
-- `cv/index.html` et `cv/en/index.html` sont les sources de consultation et d’impression. Les deux PDF A4 balisés utilisent une colonne, du texte sélectionnable et des liens cliquables. Le portfolio propose le PDF qui correspond à la langue sélectionnée. Les chemins de téléchargement sont `/cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf` et `/cv/en/CV_Papa_Sidy_Fall_Web_Developer.pdf`.
+- `cv/index.html` et `cv/en/index.html` sont les sources de consultation et d’impression. Les deux PDF A4 balisés utilisent une colonne, du texte sélectionnable et des liens cliquables. Le portfolio propose le PDF qui correspond à la langue sélectionnée. Les fichiers se terminent par `_FR.pdf` et `_EN.pdf`. Vercel redirige les anciennes URL de téléchargement vers les nouveaux noms.
+
+## Assistant portfolio
+
+L’assistant est accessible en bas à droite. Il traite les questions en français ou en anglais et affiche sa réponse dans la langue du site. Les réponses et les liens se mettent à jour si le visiteur change de langue pendant la conversation.
+
+`src/pages/home/chat/knowledge.ts` rassemble les sujets, les formulations et les liens vers le CV, les projets en ligne et les dépôts publics. Les réponses ont été rédigées après lecture du CV, des documents locaux de projet et de dépôts publics tels que [BusBi](https://github.com/Papa-Sidy-Fall/MobileBusbi), [TaskFlow](https://github.com/Papa-Sidy-Fall/Projet-d-Orchestration-K8S) et [Don de sang](https://github.com/Papa-Sidy-Fall/backenddondesang).
+
+Le moteur `matcher.ts` classe les sujets à partir de formulations bilingues et tolère les accents, les variantes d’écriture et les fautes simples. Il indique lorsqu’il propose un sujet proche et revient à des suggestions de navigation ou au contact pour une question hors sujet. Les questions sont traitées dans le navigateur et la conversation reste en mémoire pour la durée de la page.
 
 ## Développement local
 
@@ -40,10 +48,16 @@ Les sources React et TypeScript sont compilées par Vite dans `out/`. Vercel ex�
 Pour modifier un CV, mettre à jour la source dans le dossier de sa langue, puis imprimer le document A4 depuis Chrome avec les en-têtes et pieds de page du navigateur désactivés. Enregistrer le résultat sous le même nom de PDF et vérifier l’ordre du texte extrait.
 
 ```bash
-pdfinfo cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf
-pdftotext cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf -
-pdfinfo cv/en/CV_Papa_Sidy_Fall_Web_Developer.pdf
-pdftotext cv/en/CV_Papa_Sidy_Fall_Web_Developer.pdf -
+pdfinfo cv/CV_Papa_Sidy_Fall_Developpeur_Web_FR.pdf
+pdftotext cv/CV_Papa_Sidy_Fall_Developpeur_Web_FR.pdf -
+pdfinfo cv/en/CV_Papa_Sidy_Fall_Web_Developer_EN.pdf
+pdftotext cv/en/CV_Papa_Sidy_Fall_Web_Developer_EN.pdf -
+```
+
+Pour vérifier le classement des réponses de l’assistant avec Node.js 22.
+
+```bash
+node --experimental-strip-types --disable-warning=ExperimentalWarning --test tests/chat-matcher.test.mjs
 ```
 
 ## Vérifications du 20 décembre 2026
@@ -54,5 +68,6 @@ pdftotext cv/en/CV_Papa_Sidy_Fall_Web_Developer.pdf -
 - Axe n’a signalé aucune violation automatique WCAG A ou AA dans les vues testées à 390 et 1 440 px.
 - Le téléchargement du CV depuis le build local correspond au fichier du dossier `cv`. Le PDF comporte deux pages A4 et l’extraction du texte respecte l’ordre des projets et des autres réalisations.
 - La version bilingue a également passé le build, ESLint et TypeScript. Dans Chrome, les contrôles ont couvert le changement de langue par clic, toucher et clavier, sa persistance après rechargement, le formulaire anglais, l’affichage de 320 à 1 440 px et le téléchargement des deux PDF. Les deux fichiers téléchargés correspondent aux sources locales.
+- L’assistant a passé huit tests unitaires et une vérification de quarante formulations françaises et anglaises. La recette Chrome de 320 à 1 440 px couvre les réponses proches, les questions hors sujet, le changement de langue pendant la conversation, la navigation au clavier, les téléchargements et les réponses avec le réseau désactivé.
 
 La branche de publication est `main`. La version publique se vérifie sur [le portfolio Vercel](https://portfolio-red-six-75.vercel.app/) après construction, puis sur le lien de téléchargement du CV.

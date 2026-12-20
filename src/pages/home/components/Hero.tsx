@@ -2,11 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Download, Globe, MapPin, Menu, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import profileImage from '../../../assets-papa-sidy-fall.webp';
-import frenchCv from '../../../../cv/CV_Papa_Sidy_Fall_Developpeur_Web.pdf?url';
-import englishCv from '../../../../cv/en/CV_Papa_Sidy_Fall_Web_Developer.pdf?url';
+import { cvUrls } from '../cv';
 import { resetTilt, updateTilt } from './tilt';
-
-const cvUrls = { fr: frenchCv, en: englishCv };
 
 const navItems = [
   { id: 'projets', label: 'nav.projects' },
